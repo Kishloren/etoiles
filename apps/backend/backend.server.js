@@ -1,6 +1,10 @@
-import app from "./src/backend.app.js";
-import { PORT } from "./src/config/backend.config.server.js";
+import dotenv from "dotenv";
+dotenv.config();
+
+import app from './src/backend.app.js';
+
+const PORT = process.env.PORT || 9370;
 
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(`Backend running on port ${PORT}`);
 });

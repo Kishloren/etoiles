@@ -1,0 +1,1 @@
+import './ui/layout/frontend.ui.layout.shell.js';

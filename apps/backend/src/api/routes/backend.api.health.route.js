@@ -1,21 +1,18 @@
-import { Router } from "express";
-import { query } from "../../db/backend.db.client.js";
+import express from 'express';
+import pool from '../../db/backend.db.client.js';
 
-const router = Router();
+const router = express.Router();
 
-router.get("/", async (req, res) => {
+router.get('/', async (req, res) => {
   try {
-    const result = await query("SELECT NOW()");
+    const result = await pool.query('SELECT NOW()');
     res.json({
-      status: "ok",
-      dbTime: result.rows[0]
+      status: 'OK',
+      db: result.rows[0],
     });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({
-      status: "error",
-      message: "Database connection failed"
-    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ status: 'DB ERROR' });
   }
 });
 

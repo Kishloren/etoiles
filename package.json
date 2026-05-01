@@ -5,10 +5,12 @@
     "apps/*",
     "packages/*"
   ],
-"scripts": {
-  "dev": "nodemon server.js",
-  "start": "node server.js"
-},
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "dev:frontend": "npm run dev --workspace=apps/frontend"
+  },
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
