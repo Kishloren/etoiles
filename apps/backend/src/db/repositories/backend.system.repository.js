@@ -35,7 +35,20 @@ export async function backend_system_repository_create_many_with_client(client, 
 
 export async function backend_system_repository_find_by_game_id(game_id) {
   const result = await pool.query(
-    `SELECT * FROM systems WHERE game_id = $1`,
+    `SELECT
+      s.*,
+      so.player_id AS owner_player_id,
+      gp.color AS owner_color,
+      p.name AS owner_name
+    FROM systems s
+    LEFT JOIN system_ownership so
+      ON so.system_id = s.id
+    LEFT JOIN games_players gp
+      ON gp.game_id = s.game_id
+     AND gp.player_id = so.player_id
+    LEFT JOIN players p
+      ON p.id = so.player_id
+    WHERE s.game_id = $1`,
     [game_id]
   );
 
